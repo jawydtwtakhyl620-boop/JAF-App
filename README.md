@@ -1,4 +1,4 @@
-# Online Fashion Store / فروشگاه آنلاین لباس
+# JAFMark — Online Fashion Store / فروشگاه آنلاین لباس جف مارک
 
 A professional, international online clothing store. No build tools, no server needed — open `index.html` and it works.
 

@@ -4,7 +4,7 @@
    ========================================================================= */
 const CONFIG = {
   // Store name shown in the logo (leave as is or put your brand later)
-  storeName: "STORE",
+  storeName: "JAFMark",
 
   // Contact
   whatsapp: "10000000000",          // international format, digits only (e.g. 447700900123)

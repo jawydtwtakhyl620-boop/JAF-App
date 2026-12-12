@@ -50,7 +50,7 @@ section { scroll-margin-top: 84px; }
 .announce { background: var(--ink); color: #fff; text-align: center; font-size: .82rem; padding: 8px 12px; letter-spacing: .01em; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; gap: 20px; height: 70px; }
-.logo { font-weight: 800; font-size: 1.45rem; letter-spacing: .18em; font-family: "Inter", sans-serif; }
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: .02em; font-family: "Inter", sans-serif; }
 .logo-light { color: #fff; }
 .nav { display: flex; gap: 28px; margin-inline: auto; }
 .nav a { font-weight: 500; font-size: .95rem; position: relative; }
