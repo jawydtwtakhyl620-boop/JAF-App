@@ -4,6 +4,7 @@
    ========================================================================= */
 const I18N = {
   en: {
+    ship_rates: "Shipping rates by region", region: "Region", zone_europe: "Europe", zone_americas: "Americas", zone_asia: "Asia", zone_middle_east: "Middle East", zone_oceania: "Oceania", zone_africa: "Africa",
     nav_home: "Home", nav_shop: "Shop", nav_about: "About", nav_faq: "Help", nav_contact: "Contact",
     announce: "Free worldwide shipping on orders over {amount} · 30-day returns",
     hero_tag: "New season collection", hero_title: "Style without borders",
@@ -59,6 +60,7 @@ const I18N = {
   },
 
   fa: {
+    ship_rates: "هزینه ارسال بر اساس منطقه", region: "منطقه", zone_europe: "اروپا", zone_americas: "امریکا", zone_asia: "آسیا", zone_middle_east: "خاورمیانه", zone_oceania: "اقیانوسیه", zone_africa: "افریقا",
     nav_home: "خانه", nav_shop: "فروشگاه", nav_about: "درباره ما", nav_faq: "راهنما", nav_contact: "تماس",
     announce: "ارسال رایگان به سراسر جهان برای خرید بالای {amount} · ۳۰ روز مهلت مرجوعی",
     hero_tag: "کلکسیون فصل جدید", hero_title: "استایل بدون مرز",
@@ -114,6 +116,7 @@ const I18N = {
   },
 
   ar: {
+    ship_rates: "أسعار الشحن حسب المنطقة", region: "المنطقة", zone_europe: "أوروبا", zone_americas: "الأمريكتان", zone_asia: "آسيا", zone_middle_east: "الشرق الأوسط", zone_oceania: "أوقيانوسيا", zone_africa: "أفريقيا",
     nav_home: "الرئيسية", nav_shop: "المتجر", nav_about: "من نحن", nav_faq: "المساعدة", nav_contact: "اتصل بنا",
     announce: "شحن مجاني لجميع أنحاء العالم للطلبات فوق {amount} · إرجاع خلال 30 يومًا",
     hero_tag: "مجموعة الموسم الجديد", hero_title: "أناقة بلا حدود",
@@ -169,6 +172,7 @@ const I18N = {
   },
 
   es: {
+    ship_rates: "Tarifas de envío por región", region: "Región", zone_europe: "Europa", zone_americas: "América", zone_asia: "Asia", zone_middle_east: "Oriente Medio", zone_oceania: "Oceanía", zone_africa: "África",
     nav_home: "Inicio", nav_shop: "Tienda", nav_about: "Nosotros", nav_faq: "Ayuda", nav_contact: "Contacto",
     announce: "Envío gratis a todo el mundo en pedidos superiores a {amount} · Devoluciones en 30 días",
     hero_tag: "Colección nueva temporada", hero_title: "Estilo sin fronteras",
@@ -224,6 +228,7 @@ const I18N = {
   },
 
   fr: {
+    ship_rates: "Tarifs de livraison par région", region: "Région", zone_europe: "Europe", zone_americas: "Amériques", zone_asia: "Asie", zone_middle_east: "Moyen-Orient", zone_oceania: "Océanie", zone_africa: "Afrique",
     nav_home: "Accueil", nav_shop: "Boutique", nav_about: "À propos", nav_faq: "Aide", nav_contact: "Contact",
     announce: "Livraison gratuite dans le monde dès {amount} d'achat · Retours sous 30 jours",
     hero_tag: "Collection nouvelle saison", hero_title: "Le style sans frontières",
@@ -279,6 +284,7 @@ const I18N = {
   },
 
   de: {
+    ship_rates: "Versandkosten nach Region", region: "Region", zone_europe: "Europa", zone_americas: "Amerika", zone_asia: "Asien", zone_middle_east: "Naher Osten", zone_oceania: "Ozeanien", zone_africa: "Afrika",
     nav_home: "Start", nav_shop: "Shop", nav_about: "Über uns", nav_faq: "Hilfe", nav_contact: "Kontakt",
     announce: "Kostenloser weltweiter Versand ab {amount} · 30 Tage Rückgabe",
     hero_tag: "Neue Saison-Kollektion", hero_title: "Stil ohne Grenzen",

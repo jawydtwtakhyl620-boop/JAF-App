@@ -14,6 +14,25 @@
 
   /* ---------------- Language & currency ---------------- */
   const LANG_CODES = CONFIG.languages.map(l => l.code);
+  /* Visitor's country from the browser locale, e.g. "de-CH" → "CH" (simplified Chinese without region → CN) */
+  function browserCountry() {
+    for (const l of navigator.languages || [navigator.language || ""]) {
+      const parts = l.split("-");
+      const r = parts.find((x, i) => i > 0 && /^[A-Za-z]{2}$/.test(x));
+      if (r) return r.toUpperCase();
+    }
+    const fallback = { ja: "JP", ko: "KR", zh: "CN", hi: "IN", tr: "TR", ru: "RU", it: "IT", de: "DE", fr: "FR", pt: "BR", fa: "AF" };
+    return fallback[(navigator.language || "").slice(0, 2)] || "";
+  }
+
+  /* Shipping region of a country */
+  const COUNTRY_REGION = {};
+  for (const [zone, codes] of Object.entries(REGIONS)) codes.split(" ").forEach(c => (COUNTRY_REGION[c] = zone));
+  const regionOf = code => COUNTRY_REGION[code] || "africa";
+  const zoneOf = code => CONFIG.shippingZones[regionOf(code)] || CONFIG.shippingZones.europe;
+  const shipsTo = code => zoneOf(code).enabled !== false;
+  const lowestFreeOver = () => Math.min(...Object.values(CONFIG.shippingZones).filter(z => z.enabled !== false).map(z => z.freeOver));
+
   function detectLang() {
     const saved = store.get("lang");
     if (LANG_CODES.includes(saved)) return saved;
@@ -26,10 +45,7 @@
   function detectCurrency() {
     const saved = store.get("currency");
     if (CONFIG.currencies[saved]) return saved;
-    const region = (navigator.language || "").split("-")[1] || "";
-    const byRegion = { GB: "GBP", CA: "CAD", AU: "AUD", AE: "AED", SA: "SAR", TR: "TRY", IN: "INR", PK: "PKR", AF: "AFN", JP: "JPY", CN: "CNY",
-      DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR", PT: "EUR", FI: "EUR", GR: "EUR" };
-    const c = byRegion[region.toUpperCase()];
+    const c = COUNTRY_CURRENCY[browserCountry()];
     return CONFIG.currencies[c] ? c : CONFIG.baseCurrency;
   }
 
@@ -52,7 +68,12 @@
     for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
     return s;
   }
-  const locale = () => state.lang === "fa" ? "fa-AF" : state.lang;
+  const LOCALES = { fa: "fa-AF", zh: "zh-CN", pt: "pt-BR", hi: "hi-IN" };
+  const locale = () => {
+    // Prefer the visitor's full browser locale for the chosen language (e.g. es-MX, pt-PT, en-GB)
+    const nav = (navigator.languages || [navigator.language || ""]).find(l => l.toLowerCase().startsWith(state.lang + "-"));
+    return nav || LOCALES[state.lang] || state.lang;
+  };
   const num = n => new Intl.NumberFormat(locale()).format(n);
   const tr = obj => (typeof obj === "string" ? obj : obj?.[state.lang] || obj?.en || "");
   const colorName = key => dict().colors?.[key] || I18N.en.colors[key] || key;
@@ -98,7 +119,7 @@
     $$("[data-i18n]").forEach(el => (el.textContent = t(el.dataset.i18n)));
     $$("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
     document.title = `${CONFIG.storeName} — ${t("hero_title")}`;
-    $("#announce").textContent = t("announce", { amount: money(CONFIG.shipping.freeOver) });
+    $("#announce").textContent = t("announce", { amount: money(currentZone().freeOver) });
     $("#copyright").textContent = `© ${new Date().getFullYear()} ${CONFIG.storeName}. ${t("rights")}`;
   }
 
@@ -297,7 +318,15 @@
     showModal("#infoModal");
   }
   function openPolicy(key) {
-    openInfo(`<div class="policy"><h2>${t("p_" + key)}</h2><p>${t("p_" + key + "_body")}</p></div>`);
+    let extra = "";
+    if (key === "shipping") {
+      const zones = Object.entries(CONFIG.shippingZones).filter(([, z]) => z.enabled !== false);
+      extra = `<h3>${t("ship_rates")}</h3><table class="size-table">
+        <tr><th>${t("region")}</th><th>${t("ship_standard").split("·")[0]}</th><th>${t("ship_express").split("·")[0]}</th><th>${t("free")}</th></tr>
+        ${zones.map(([k, z]) => `<tr><td>${t("zone_" + k)}</td><td>${money(z.standard)}</td><td>${money(z.express)}</td><td>≥ ${money(z.freeOver)}</td></tr>`).join("")}
+      </table>`;
+    }
+    openInfo(`<div class="policy"><h2>${t("p_" + key)}</h2><p>${t("p_" + key + "_body")}</p>${extra}</div>`);
   }
   function openSizeGuide() {
     const rows = [["XS", "2", "6", "34", "80–84", "62–66"], ["S", "4–6", "8–10", "36–38", "86–90", "68–72"], ["M", "8–10", "12–14", "40–42", "92–96", "74–78"],
@@ -329,11 +358,22 @@
     if (line.qty <= 0) state.cart = state.cart.filter(i => i.key !== key);
     persist(); updateBadges(); renderCart();
   }
-  function totals(method = "standard") {
+  /* Destination used before checkout: saved customer country, else the visitor's country */
+  function currentCountry() {
+    const saved = store.get("customer", {}).country;
+    const c = saved || browserCountry();
+    return COUNTRY_CODES.includes(c) && shipsTo(c) ? c : "";
+  }
+  function currentZone() {
+    const c = currentCountry();
+    return c ? zoneOf(c) : { ...CONFIG.shippingZones.europe, freeOver: lowestFreeOver() };
+  }
+  function totals(method = "standard", country = currentCountry()) {
+    const zone = country ? zoneOf(country) : currentZone();
     const subtotal = state.cart.reduce((s, i) => s + (productById(i.id)?.price || 0) * i.qty, 0);
     let shipping = 0;
     if (subtotal > 0) {
-      shipping = method === "express" ? CONFIG.shipping.express : (subtotal >= CONFIG.shipping.freeOver ? 0 : CONFIG.shipping.standard);
+      shipping = method === "express" ? zone.express : (subtotal >= zone.freeOver ? 0 : zone.standard);
     }
     return { subtotal, shipping, total: subtotal + shipping };
   }
@@ -360,8 +400,9 @@
       </div>`;
     }).join("");
     const tt = totals();
-    const left = CONFIG.shipping.freeOver - tt.subtotal;
-    const pct = Math.min(100, (tt.subtotal / CONFIG.shipping.freeOver) * 100);
+    const freeOver = currentZone().freeOver;
+    const left = freeOver - tt.subtotal;
+    const pct = Math.min(100, (tt.subtotal / freeOver) * 100);
     $("#cartFoot").innerHTML = `
       <div class="hint">${left > 0 ? t("free_ship_left", { amount: money(left) }) : t("free_ship_ok")}</div>
       <div class="progress"><div style="width:${pct}%"></div></div>
@@ -385,15 +426,12 @@
   }
 
   /* ---------------- Checkout ---------------- */
-  function guessCountry() {
-    const r = (navigator.language || "").split("-")[1];
-    return r && COUNTRY_CODES.includes(r.toUpperCase()) ? r.toUpperCase() : "";
-  }
+  function guessCountry() { return currentCountry(); }
   function openCheckout() {
     if (!state.cart.length) return;
     const c = store.get("customer", {});
     const country = c.country || guessCountry();
-    const countries = COUNTRY_CODES.map(code => [code, countryName(code)]).sort((a, b) => a[1].localeCompare(b[1], locale()));
+    const countries = COUNTRY_CODES.filter(shipsTo).map(code => [code, countryName(code)]).sort((a, b) => a[1].localeCompare(b[1], locale()));
     closeCart();
     openInfo(`
       <form class="checkout" id="orderForm" novalidate>
@@ -417,7 +455,7 @@
             </div>
             <input name="address" required autocomplete="street-address" placeholder="${t("address")} *" value="${esc(c.address)}">
             <label class="radio-card"><span><input type="radio" name="method" value="standard" checked> ${t("ship_standard")}</span><b id="stdPrice"></b></label>
-            <label class="radio-card"><span><input type="radio" name="method" value="express"> ${t("ship_express")}</span><b>${money(CONFIG.shipping.express)}</b></label>
+            <label class="radio-card"><span><input type="radio" name="method" value="express"> ${t("ship_express")}</span><b id="expPrice"></b></label>
           </fieldset>
           <fieldset class="fieldset"><legend>${t("payment")}</legend>
             ${CONFIG.payments.map((k, i) => `<label class="radio-card"><span><input type="radio" name="payment" value="${k}" ${i === 0 ? "checked" : ""}> ${t(k)}</span></label>`).join("")}
@@ -443,8 +481,11 @@
 
     const form = $("#orderForm");
     const refresh = () => {
-      const tt = totals(form.method.value);
-      $("#stdPrice").textContent = totals("standard").shipping ? money(CONFIG.shipping.standard) : t("free");
+      const country = form.country.value;
+      const zone = country ? zoneOf(country) : currentZone();
+      const tt = totals(form.method.value, country);
+      $("#stdPrice").textContent = totals("standard", country).shipping ? money(zone.standard) : t("free");
+      $("#expPrice").textContent = money(zone.express);
       $("#sumTotals").innerHTML = `
         <div class="row" style="margin-top:10px"><span>${t("subtotal")}</span><span>${money(tt.subtotal)}</span></div>
         <div class="row"><span>${t("shipping")}</span><span>${tt.shipping ? money(tt.shipping) : t("free")}</span></div>
@@ -463,7 +504,7 @@
     const f = Object.fromEntries(new FormData(form));
     store.set("customer", { name: f.name, email: f.email, phone: f.phone, country: f.country, city: f.city, postal: f.postal, address: f.address });
 
-    const tt = totals(f.method);
+    const tt = totals(f.method, f.country);
     const orderId = "ORD-" + Date.now().toString(36).toUpperCase().slice(-6);
     // The order message is always written in English + the customer's language is noted, so the store owner can read every order.
     const fmt = n => `${(convert(n)).toFixed(2)} ${state.currency}`;
