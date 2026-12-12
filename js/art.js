@@ -1,4 +1,4 @@
-// تصویر پیش‌فرض لباس (وقتی عکس واقعی نگذاشته‌اید) — به رنگ انتخاب شده
+/* Default product artwork (used when a product has no photo) */
 function clothingSVG(type, color) {
   const c = color || "#888";
   const s = 'stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"';

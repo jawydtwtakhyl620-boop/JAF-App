@@ -1,50 +1,56 @@
-# فروشگاه لباس JAF 🛍️
+# Online Fashion Store / فروشگاه آنلاین لباس
 
-یک سایت ساده و کامل برای فروش آنلاین لباس (فارسی، راست‌به‌چپ، مناسب موبایل و کمپیوتر).
+A professional, international online clothing store. No build tools, no server needed — open `index.html` and it works.
 
-## امکانات
-- صفحه اصلی، دسته‌بندی‌ها (مردانه، زنانه، بچگانه، بوت، اکسسوری)
-- لیست لباس‌ها با **قیمت، قیمت قبلی و درصد تخفیف، رنگ‌ها، سایزها، موجودی**
-- جستجو، مرتب‌سازی (ارزان‌ترین، گران‌ترین، جدیدترین، تخفیف)، فیلتر قیمت و «فقط موجودها»
-- صفحه جزئیات هر لباس: انتخاب رنگ، سایز و تعداد
-- علاقه‌مندی‌ها ♡
-- سبد خرید (حتی بعد از بستن مرورگر ذخیره می‌ماند)، هزینه ارسال و ارسال رایگان
-- فرم ثبت سفارش (نام، تلفن، ولایت، آدرس، روش پرداخت) — سفارش کامل به **واتساپ فروشگاه** فرستاده می‌شود
-- درباره ما، سوالات متداول، راهنمای سایز، فرم تماس، دکمه واتساپ
+یک فروشگاه آنلاین حرفه‌ای و بین‌المللی. هیچ برنامه اضافی لازم نیست — `index.html` را باز کنید.
 
-## اجرا روی MacBook Air
-1. در GitHub روی دکمه سبز **Code** و بعد **Download ZIP** بزنید (یا `git clone`).
-2. فایل ZIP را باز کنید.
-3. روی فایل **`index.html`** دوبار کلیک کنید — سایت در Safari یا Chrome باز می‌شود. همین!
+## Features / امکانات
+- 🌍 **6 languages** (English, فارسی, العربية, Español, Français, Deutsch) — auto-detected, RTL support
+- 💱 **13 currencies** (USD, EUR, GBP, CAD, AUD, AED, SAR, TRY, INR, PKR, AFN, JPY, CNY) — auto-detected
+- 🚚 **Worldwide checkout** — all ~250 countries, names shown in the visitor's language; standard & express shipping, free-shipping threshold
+- 🛍️ Product catalog: categories, search, sort, price filter, in-stock filter, sale & new badges
+- 👕 Product page: colors, sizes, quantity, stock level, multiple photos, size guide (US/UK/EU)
+- ♥ Wishlist, 🛒 persistent bag with free-shipping progress bar
+- 📩 Orders are sent to you by **WhatsApp or Email** (customer chooses) with full details
+- Payment options: card (payment link), bank transfer, cash on delivery
+- Policies (shipping, returns, privacy, terms), FAQ, contact form, newsletter
+- Responsive (phone, tablet, desktop), accessible, fast
 
-راه دوم: روی `start-mac.command` دوبار کلیک کنید (اگر مک اجازه نداد: راست‌کلیک ← Open).
+## Run on MacBook Air / اجرا روی مک
+1. Download the ZIP (GitHub → **Code** → **Download ZIP**) and unzip it.
+2. Double-click **`index.html`**. Done!
+   (Optional: double-click `start-mac.command` to run it on `http://localhost:8000`.)
 
-هیچ برنامه اضافی لازم نیست.
+## Customize / تنظیمات
+| File | What to change |
+|---|---|
+| `js/config.js` | Store name, **WhatsApp number**, email, phone, address, social links, currencies & exchange rates, shipping prices, payment methods |
+| `js/products.js` | Your products: names/descriptions per language, price (USD), old price, sizes, colors, stock, photos |
+| `js/i18n.js` | All website texts in every language (add a language by copying `en`) |
+| `css/style.css` | Colors and design (top of the file) |
+| `images/` | Put product photos here and list them in `images: ["images/my-photo.jpg"]` |
 
-## تغییر معلومات فروشگاه
-فایل `js/settings.js` را با **TextEdit** یا **VS Code** باز کنید و این‌ها را عوض کنید:
-- `whatsapp` ← شماره واتساپ شما (مثلاً `93799123456`) — **مهم: سفارش‌ها به این شماره می‌آید**
-- `phone`، `email`، `address`، `instagram`، `facebook`
-- `shippingCost` (هزینه ارسال) و `freeShippingFrom` (حد ارسال رایگان)
+> ⚠️ **Important / مهم:** set your real `whatsapp` and `email` in `js/config.js` — orders are sent there.
+> شماره واتساپ و ایمیل واقعی خود را در `js/config.js` بنویسید — سفارش‌ها به آنجا می‌آیند.
 
-## اضافه/تغییر لباس‌ها
-فایل `js/products.js` را باز کنید. هر لباس یک بلاک `{ ... }` است. برای لباس جدید یک بلاک را کاپی کنید، `id` جدید بدهید و قیمت، نام، سایز و رنگ را عوض کنید.
+## Publish online (free) / آنلاین کردن رایگان
+- **Netlify Drop:** go to app.netlify.com/drop and drag the folder in.
+- **GitHub Pages:** repository Settings → Pages → choose the branch.
+- **Vercel / Cloudflare Pages:** import the repository, no build command.
 
-**گذاشتن عکس واقعی:** عکس را در پوشه `images` بگذارید (مثلاً `shirt1.jpg`) و در محصول بنویسید:
-`image: "images/shirt1.jpg"`
+## Growing later / مراحل بعدی
+For automatic card payments and an admin panel, connect a payment provider such as Stripe Payment Links or PayPal
+(paste the link into the "card" payment message), or move the catalog to a backend (Firebase, Supabase, Shopify).
 
-## آنلاین کردن سایت (رایگان)
-- **GitHub Pages:** در تنظیمات ریپو ← Pages ← Branch را انتخاب کنید.
-- یا **Netlify Drop** (app.netlify.com/drop): پوشه سایت را بکشید و رها کنید.
-
-## ساختار فایل‌ها
+## Files
 ```
-index.html        صفحه اصلی سایت
-css/style.css     طراحی و رنگ‌ها
-js/settings.js    معلومات فروشگاه  ← اینجا را تغییر دهید
-js/products.js    لیست لباس‌ها      ← اینجا را تغییر دهید
-js/art.js         تصاویر پیش‌فرض لباس
-js/app.js         منطق سایت (سبد خرید، سفارش، ...)
-images/           عکس‌های لباس
-start-mac.command اجرای سریع روی مک
+index.html          page structure
+css/style.css       design
+js/config.js        store settings      ← edit
+js/products.js      products            ← edit
+js/i18n.js          translations
+js/art.js           default product artwork (used when no photo)
+js/app.js           store logic (cart, currency, checkout…)
+images/             product photos
+start-mac.command   optional local server for Mac
 ```

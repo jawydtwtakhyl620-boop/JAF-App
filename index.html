@@ -1,181 +1,229 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>فروشگاه لباس JAF</title>
-  <meta name="description" content="فروشگاه آنلاین لباس مردانه، زنانه، بچگانه، بوت و اکسسوری">
+  <title>STORE — Online Fashion Store</title>
+  <meta name="description" content="Premium clothing, shoes and accessories with worldwide shipping.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="STORE — Online Fashion Store">
+  <meta property="og:description" content="Premium clothing, shoes and accessories with worldwide shipping.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>S</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- نوار بالا -->
-  <div class="topbar" id="topbar"></div>
+  <div class="announce" id="announce"></div>
 
-  <!-- سربرگ -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#home" class="logo" id="logo">JAF</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#home" class="logo" id="logo">STORE</a>
       <nav class="nav" id="nav">
-        <a href="#home">خانه</a>
-        <a href="#shop">فروشگاه</a>
-        <a href="#about">درباره ما</a>
-        <a href="#faq">سوالات</a>
-        <a href="#contact">تماس</a>
+        <a href="#home" data-i18n="nav_home"></a>
+        <a href="#shop" data-i18n="nav_shop"></a>
+        <a href="#about" data-i18n="nav_about"></a>
+        <a href="#faq" data-i18n="nav_faq"></a>
+        <a href="#contact" data-i18n="nav_contact"></a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" id="favBtn" title="علاقه‌مندی‌ها">♡ <span class="badge" id="favCount">0</span></button>
-        <button class="icon-btn cart-btn" id="cartBtn" title="سبد خرید">🛒 <span class="badge" id="cartCount">0</span></button>
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو">☰</button>
+        <select id="langSelect" class="mini-select" aria-label="Language"></select>
+        <select id="currencySelect" class="mini-select" aria-label="Currency"></select>
+        <button class="icon-btn" id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" id="favBtn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.1 7-2.3 4.5-9.3 9-9.3 9z"/></svg>
+          <span class="badge" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Bag">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- بخش اول -->
-  <section class="hero" id="home">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <span class="pill">کلکسیون زمستانی رسید ✨</span>
-        <h1 id="heroTitle">فروشگاه لباس JAF</h1>
-        <p id="heroSlogan"></p>
-        <div class="hero-buttons">
-          <a href="#shop" class="btn btn-primary">مشاهده لباس‌ها</a>
-          <a href="#shop" class="btn btn-ghost" data-cat="sale">تخفیف‌ها</a>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow" data-i18n="hero_tag"></span>
+          <h1 data-i18n="hero_title"></h1>
+          <p data-i18n="hero_text"></p>
+          <div class="hero-buttons">
+            <a href="#shop" class="btn btn-dark" data-i18n="shop_now"></a>
+            <a href="#shop" class="btn btn-outline" data-cat="sale" data-i18n="view_sale"></a>
+          </div>
+        </div>
+        <div class="hero-art" id="heroArt"></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container features">
+      <div class="feature"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div><b data-i18n="f_ship_t"></b><small data-i18n="f_ship_d"></small></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div><b data-i18n="f_pay_t"></b><small data-i18n="f_pay_d"></small></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><div><b data-i18n="f_ret_t"></b><small data-i18n="f_ret_d"></small></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg><div><b data-i18n="f_sup_t"></b><small data-i18n="f_sup_d"></small></div></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="container">
+      <h2 class="section-title" data-i18n="categories"></h2>
+      <div class="cat-cards" id="catCards"></div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="container shop" id="shop">
+      <div class="shop-head">
+        <h2 class="section-title" data-i18n="shop"></h2>
+        <p class="muted" id="resultCount"></p>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="search" data-i18n-ph="search_ph">
+        </div>
+        <select id="sort">
+          <option value="default" data-i18n="sort_default"></option>
+          <option value="new" data-i18n="sort_new"></option>
+          <option value="low" data-i18n="sort_low"></option>
+          <option value="high" data-i18n="sort_high"></option>
+          <option value="discount" data-i18n="sort_discount"></option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="filters">
+        <label class="range-label"><span data-i18n="max_price"></span>: <b id="priceLabel"></b></label>
+        <input type="range" id="priceRange" min="0" step="1">
+        <label class="check"><input type="checkbox" id="inStockOnly"> <span data-i18n="in_stock_only"></span></label>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <div>
+          <h2 class="section-title" data-i18n="about_title"></h2>
+          <p data-i18n="about_p1"></p>
+          <p data-i18n="about_p2"></p>
+        </div>
+        <div class="stats">
+          <div><b>50K+</b><span data-i18n="stat_customers"></span></div>
+          <div><b id="statProducts"></b><span data-i18n="stat_products"></span></div>
+          <div><b>200+</b><span data-i18n="stat_countries"></span></div>
         </div>
       </div>
-      <div class="hero-art" id="heroArt"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- مزایا -->
-  <section class="features container">
-    <div class="feature"><span>🚚</span><div><b>ارسال به تمام ولایات</b><small id="shipText"></small></div></div>
-    <div class="feature"><span>💵</span><div><b>پرداخت هنگام تحویل</b><small>اول ببینید، بعد پول بدهید</small></div></div>
-    <div class="feature"><span>🔄</span><div><b>۷ روز ضمانت تبدیل</b><small>سایز نشد؟ عوض می‌کنیم</small></div></div>
-    <div class="feature"><span>✅</span><div><b>کیفیت تضمینی</b><small>جنس اصل و با کیفیت</small></div></div>
-  </section>
+    <!-- FAQ -->
+    <section class="container" id="faq">
+      <h2 class="section-title" data-i18n="faq_title"></h2>
+      <div class="faq" id="faqList"></div>
+    </section>
 
-  <!-- دسته‌بندی‌ها -->
-  <section class="container">
-    <h2 class="section-title">دسته‌بندی‌ها</h2>
-    <div class="cat-cards" id="catCards"></div>
-  </section>
-
-  <!-- فروشگاه -->
-  <section class="container shop" id="shop">
-    <h2 class="section-title">فروشگاه</h2>
-    <div class="toolbar">
-      <input type="search" id="search" placeholder="جستجوی لباس... (مثلاً پیراهن)">
-      <select id="sort">
-        <option value="default">مرتب‌سازی: پیش‌فرض</option>
-        <option value="new">جدیدترین</option>
-        <option value="cheap">ارزان‌ترین</option>
-        <option value="expensive">گران‌ترین</option>
-        <option value="discount">بیشترین تخفیف</option>
-      </select>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="price-filter">
-      <label>حداکثر قیمت: <b id="priceLabel"></b></label>
-      <input type="range" id="priceRange" min="0" step="50">
-      <label class="check"><input type="checkbox" id="inStockOnly"> فقط موجودها</label>
-    </div>
-    <p class="result-count" id="resultCount"></p>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <!-- درباره ما -->
-  <section class="about" id="about">
-    <div class="container about-inner">
+    <!-- CONTACT -->
+    <section class="container contact" id="contact">
       <div>
-        <h2 class="section-title">درباره ما</h2>
-        <p>فروشگاه <b class="store-name"></b> با هدف رساندن لباس با کیفیت و قیمت مناسب به دست همه مردم شروع به کار کرد. ما لباس‌های خود را با دقت انتخاب می‌کنیم و سعی می‌کنیم بهترین تجربه خرید آنلاین را برای شما فراهم کنیم.</p>
-        <p>سفارش خود را آنلاین ثبت کنید، ما با شما تماس می‌گیریم و لباس را به دروازه خانه شما می‌رسانیم.</p>
-      </div>
-      <div class="stats">
-        <div><b>+۵۰۰</b><span>مشتری راضی</span></div>
-        <div><b>+۱۰۰</b><span>مدل لباس</span></div>
-        <div><b>۳۴</b><span>ولایت</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- سوالات متداول -->
-  <section class="container" id="faq">
-    <h2 class="section-title">سوالات متداول</h2>
-    <div class="faq">
-      <details><summary>چطور سفارش بدهم؟</summary><p>لباس را انتخاب کنید، سایز و رنگ را مشخص کنید و به سبد خرید اضافه کنید. بعد در سبد خرید روی «ثبت سفارش» بزنید و معلومات خود را بنویسید. سفارش شما از طریق واتساپ برای ما فرستاده می‌شود و ما با شما تماس می‌گیریم.</p></details>
-      <details><summary>پرداخت چطور است؟</summary><p>پرداخت هنگام تحویل (نقد) است. همچنین می‌توانید از طریق حواله یا حساب بانکی پرداخت کنید.</p></details>
-      <details><summary>ارسال چند روز طول می‌کشد؟</summary><p>در کابل ۱ تا ۲ روز و در سایر ولایات ۳ تا ۵ روز کاری.</p></details>
-      <details><summary>اگر سایز اندازه نبود چه کنم؟</summary><p>تا ۷ روز بعد از تحویل می‌توانید لباس را (به شرط سالم بودن و برچسب داشتن) تبدیل کنید.</p></details>
-      <details><summary>راهنمای سایز</summary>
-        <table class="size-table">
-          <tr><th>سایز</th><th>دور سینه (cm)</th><th>قد لباس (cm)</th></tr>
-          <tr><td>S</td><td>88 - 94</td><td>68</td></tr>
-          <tr><td>M</td><td>95 - 101</td><td>70</td></tr>
-          <tr><td>L</td><td>102 - 108</td><td>72</td></tr>
-          <tr><td>XL</td><td>109 - 115</td><td>74</td></tr>
-          <tr><td>XXL</td><td>116 - 122</td><td>76</td></tr>
-        </table>
-      </details>
-    </div>
-  </section>
-
-  <!-- تماس -->
-  <section class="contact" id="contact">
-    <div class="container contact-inner">
-      <div>
-        <h2 class="section-title">تماس با ما</h2>
+        <h2 class="section-title" data-i18n="contact_title"></h2>
         <ul class="contact-list" id="contactList"></ul>
       </div>
       <form class="card form" id="contactForm">
-        <h3>پیام بفرستید</h3>
-        <input required name="name" placeholder="نام شما">
-        <input required name="phone" placeholder="شماره تماس">
-        <textarea required name="msg" rows="4" placeholder="پیام شما"></textarea>
-        <button class="btn btn-primary" type="submit">ارسال از طریق واتساپ</button>
+        <input required name="name" data-i18n-ph="your_name" autocomplete="name">
+        <input required name="email" type="email" data-i18n-ph="email" autocomplete="email">
+        <textarea required name="msg" rows="4" data-i18n-ph="your_message"></textarea>
+        <button class="btn btn-dark" type="submit" data-i18n="send_message"></button>
       </form>
-    </div>
-  </section>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div><h3 data-i18n="newsletter_title"></h3><p data-i18n="newsletter_text"></p></div>
+        <form id="newsForm" class="news-form">
+          <input type="email" required data-i18n-ph="email" autocomplete="email">
+          <button class="btn btn-light" data-i18n="subscribe"></button>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div><b class="store-name"></b><p id="footerSlogan"></p></div>
-      <div class="socials" id="socials"></div>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-light" id="footerLogo">STORE</div>
+        <p class="muted-light" data-i18n="hero_text"></p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div>
+        <h4 data-i18n="nav_shop"></h4>
+        <ul id="footerCats"></ul>
+      </div>
+      <div>
+        <h4 data-i18n="policies"></h4>
+        <ul>
+          <li><button class="link" data-policy="shipping" data-i18n="p_shipping"></button></li>
+          <li><button class="link" data-policy="returns" data-i18n="p_returns"></button></li>
+          <li><button class="link" data-policy="privacy" data-i18n="p_privacy"></button></li>
+          <li><button class="link" data-policy="terms" data-i18n="p_terms"></button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav_faq"></h4>
+        <ul>
+          <li><a href="#faq" data-i18n="faq_title"></a></li>
+          <li><button class="link" id="sizeGuideLink" data-i18n="size_guide"></button></li>
+          <li><a href="#contact" data-i18n="contact_title"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
       <small id="copyright"></small>
+      <div class="pay-icons" aria-hidden="true"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span></div>
     </div>
   </footer>
 
-  <!-- پنجره جزئیات محصول -->
-  <div class="modal" id="productModal" hidden>
+  <!-- Product modal -->
+  <div class="modal" id="productModal" hidden role="dialog" aria-modal="true">
     <div class="modal-box">
-      <button class="close" data-close>✕</button>
-      <div class="modal-body" id="productBody"></div>
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div class="product-detail" id="productBody"></div>
     </div>
   </div>
 
-  <!-- سبد خرید -->
+  <!-- Generic modal (checkout, policies, size guide) -->
+  <div class="modal" id="infoModal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box" id="infoBox">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div id="infoBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
   <div class="overlay" id="overlay" hidden></div>
   <aside class="drawer" id="cartDrawer" aria-hidden="true">
-    <div class="drawer-head"><h3 id="drawerTitle">سبد خرید</h3><button class="close" id="closeCart">✕</button></div>
+    <div class="drawer-head"><h3 data-i18n="cart"></h3><button class="close static" id="closeCart" aria-label="Close">✕</button></div>
     <div class="drawer-body" id="cartItems"></div>
     <div class="drawer-foot" id="cartFoot"></div>
   </aside>
 
-  <!-- پنجره ثبت سفارش -->
-  <div class="modal" id="checkoutModal" hidden>
-    <div class="modal-box small">
-      <button class="close" data-close>✕</button>
-      <div id="checkoutBody"></div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2L9 8.5z" fill="#fff" stroke="none"/></svg>
+  </a>
 
-  <div class="toast" id="toast"></div>
-  <a class="wa-float" id="waFloat" target="_blank" title="واتساپ">💬</a>
-
-  <script src="js/settings.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/products.js"></script>
   <script src="js/art.js"></script>
   <script src="js/app.js"></script>
