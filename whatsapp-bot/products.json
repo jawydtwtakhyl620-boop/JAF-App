@@ -1,0 +1,10 @@
+{
+  "shop_name": "JAF",
+  "currency": "AFN",
+  "notes": "Delivery inside the city: 100 AFN. Payment: cash on delivery.",
+  "products": [
+    { "id": "P001", "name": "نمونه محصول ۱ (Sample product 1)", "price": 500, "unit": "piece", "in_stock": true, "description": "Replace this with your real product." },
+    { "id": "P002", "name": "نمونه محصول ۲ (Sample product 2)", "price": 1200, "unit": "piece", "in_stock": true, "description": "Replace this with your real product." },
+    { "id": "P003", "name": "نمونه محصول ۳ (Sample product 3)", "price": 250, "unit": "kg", "in_stock": false, "description": "Out of stock example." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "jaf-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp sales assistant for JAF: answers customers, gives prices and takes orders using Claude",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "express": "^4.21.0"
+  }
+}
