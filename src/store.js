@@ -4,12 +4,13 @@ import { Preferences } from '@capacitor/preferences';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { pack, unpack } from './backup.js';
+import { newSync } from './sync.js';
 
 const KEY = 'book';
 
 export async function loadBook() {
   const { value } = await Preferences.get({ key: KEY });
-  return value ? unpack(value) : { shop: null, orders: new Map(), custs: new Map() };
+  return value ? unpack(value) : { shop: null, orders: new Map(), custs: new Map(), sync: newSync() };
 }
 
 // ذخیره‌ها پشت سر هم می‌روند تا نوشتهٔ کهنه روی نو ننشیند
@@ -22,7 +23,7 @@ export function saveBook(book) {
 }
 
 export async function shareBackup(book, name) {
-  const data = pack(book);
+  const data = pack({ ...book, sync: undefined });
   if (Capacitor.isNativePlatform()) {
     const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache, encoding: Encoding.UTF8 });
     await Share.share({ files: [uri] }).catch(e => { if (!/cancel/i.test(e?.message)) throw e; });

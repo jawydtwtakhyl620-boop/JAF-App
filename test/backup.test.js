@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pack, unpack, unpackFile } from '../src/backup.js';
+import { newSync } from '../src/sync.js';
 
 const order = { id: 'a1', no: 101, cid: 'c1', name: 'احمد', phone: '0700555010', g: 'piran', qty: 2, st: 1, price: 1200, paid: 500, due: '2026-12-30', m: { ch: 40 } };
 const cust = { id: 'c1', name: 'احمد', phone: '0700555010', m: { piran: { ch: 40 } } };
 const shop = { name: 'نمونه', cur: 'افغانی', unit: 'انچ', cap: 3, off: [5] };
-const book = (o = {}, s = {}) => ({ shop: { ...shop, ...s }, orders: new Map([['a1', { ...order, ...o }]]), custs: new Map([['c1', cust]]) });
+const book = (o = {}, s = {}) => ({ sync: newSync(), shop: { ...shop, ...s }, orders: new Map([['a1', { ...order, ...o }]]), custs: new Map([['c1', cust]]) });
 const read = b => unpackFile(pack(b), ['piran']);
 
 test('a book survives the round trip', () => {
