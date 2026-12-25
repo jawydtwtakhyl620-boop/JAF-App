@@ -1,0 +1,23 @@
+# دکان ثبت می‌شود، اپ کاملاً بسته و دوباره باز می‌شود، و معلومات باید مانده باشد
+appId: com.afghankhayati.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "دکان خود را باز کن"
+    timeout: 60000
+- takeScreenshot: shots/1-home
+- tapOn: "دکان خود را باز کن"
+- tapOn: "نام دکان"
+- inputText: "Omid"
+- takeScreenshot: shots/2-settings
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "نوبت کار"
+    timeout: 20000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Omid"
+    timeout: 60000
+- takeScreenshot: shots/3-reopened

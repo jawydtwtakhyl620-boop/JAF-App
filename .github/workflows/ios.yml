@@ -1,0 +1,48 @@
+name: iOS
+on:
+  push:
+    branches: [claude/sweet-davinci-prxkmj]
+    paths: ['src/**', 'ios/**', 'index.html', 'package-lock.json', 'capacitor.config.json', 'test/ios/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx vite build && npx cap sync ios
+      - name: Build for the simulator
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Build for a real iPhone, unsigned
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Start an iPhone and install the app
+        run: |
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$ID"
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
+      - name: Use the app
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          mkdir -p shots
+          ~/.maestro/bin/maestro test test/ios/shop.yaml
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
+      - if: always()
+        run: mkdir -p shots && xcrun simctl io booted screenshot shots/last.png || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-shots
+          path: shots
