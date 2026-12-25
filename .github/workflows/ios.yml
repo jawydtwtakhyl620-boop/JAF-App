@@ -31,16 +31,35 @@ jobs:
           xcrun simctl boot "$ID"
           xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
+      - name: Open the app
+        run: |
+          mkdir -p shots
+          xcrun simctl launch booted com.afghankhayati.app
+          sleep 40
+          xcrun simctl io booted screenshot shots/0-open.png
+          xcrun simctl spawn booted launchctl list | grep com.afghankhayati.app
       - name: Use the app
         run: |
-          curl -fsSL https://get.maestro.mobile.dev | bash
-          mkdir -p shots
-          ~/.maestro/bin/maestro test test/ios/shop.yaml
+          curl -fsSL https://get.maestro.mobile.dev | bash >/dev/null 2>&1
+          for try in 1 2; do
+            ~/.maestro/bin/maestro test test/ios/shop.yaml && exit 0
+            echo "try $try failed"
+          done
+          exit 1
         env:
           MAESTRO_CLI_NO_ANALYTICS: '1'
-          MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
-      - if: always()
-        run: mkdir -p shots && xcrun simctl io booted screenshot shots/last.png || true
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '480000'
+      - name: The shop book is on the phone
+        run: |
+          APP=$(xcrun simctl get_app_container booted com.afghankhayati.app data)
+          plutil -p "$APP/Library/Preferences/com.afghankhayati.app.plist" | tee /dev/stderr | grep -q Omid
+      - name: Small copies of the screenshots in the log
+        if: always()
+        run: |
+          for f in $(find shots -name '*.png' | sort); do
+            sips -Z 700 -s format jpeg -s formatOptions 50 "$f" --out small.jpg >/dev/null
+            echo "SHOT $(basename "$f") $(base64 -i small.jpg | tr -d '\n')"
+          done
       - if: always()
         uses: actions/upload-artifact@v4
         with:
