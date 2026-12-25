@@ -13,5 +13,9 @@ if (Capacitor.isNativePlatform()) {
   SystemBars.setStyle({ style: SystemBarsStyle.Dark }).catch(() => {});
   App.addListener('backButton', () => { if (!back()) App.minimizeApp(); });
   App.addListener('resume', refresh);
+} else if (import.meta.env.PROD) {
+  // نسخهٔ وب: بدون انترنت هم باز شود و مرورگر دفتر را پاک نکند
+  navigator.serviceWorker?.register('/sw.js').catch(() => {});
+  navigator.storage?.persist?.().catch(() => {});
 }
 start();

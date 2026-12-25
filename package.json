@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "sync": "vite build && cap sync",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "deploy": "vite build && npx firebase-tools@latest deploy --only hosting"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.2",

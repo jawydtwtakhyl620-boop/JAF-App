@@ -12,6 +12,7 @@ npm run sync     # ساختن و بردن به پروژهٔ android و ios
 - اندروید: `cd android && ./gradlew assembleDebug` (APK) یا `./gradlew bundleRelease` (فایل Google Play).
 - آیفون: روی Mac، `npx cap open ios` و اجرا از Xcode.
 - امضای نشر: `android/keystore.properties` با `storeFile`، `storePassword`، `keyAlias`، `keyPassword`. این فایل و کلید در گیت نمی‌روند. کلید را گم نکنید.
+- وب در Firebase: یک بار `npx firebase-tools@latest login` و `npx firebase-tools@latest use --add`، بعد هر بار `npm run deploy`.
 - متن‌های فروشگاه: `store/google-play.md`
 
 کد: `src/app.js` صفحه‌ها و سفارش، `src/scene.js` صحنهٔ سه‌بعدی، `src/store.js` ذخیره، `src/backup.js` فایل پشتیبان.
