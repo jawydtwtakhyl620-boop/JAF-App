@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.firebase/
+firebase-debug.log*
+*-debug.log
+firestore-debug.log
